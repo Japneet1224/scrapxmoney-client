@@ -1,0 +1,55 @@
+/* --- Custom Native Toast Notifications --- */
+.custom-toast {
+  position: fixed;
+  top: 24px; /* Moved to top */
+  right: 24px;
+  padding: 1rem 1.5rem 1.25rem 1.5rem; /* Added slightly more padding to the bottom for the bar */
+  border-radius: 0.5rem; /* Sharper corners look better with the progress bar */
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden; /* Important: keeps the progress bar inside the rounded corners */
+  min-width: 280px;
+}
+
+.toast-success {
+  background-color: var(--emerald-600);
+  border: 1px solid var(--emerald-500);
+}
+
+.toast-error {
+  background-color: #ef4444;
+  border: 1px solid #dc2626;
+}
+
+.toast-info {
+  background-color: var(--slate-800);
+  border: 1px solid var(--slate-700);
+}
+
+/* The Animated Time Bar */
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+  width: 100%;
+  animation: progressShrink 3s linear forwards; /* 3 seconds */
+}
+
+@keyframes slideIn {
+  0% { transform: translateX(120%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes progressShrink {
+  0% { width: 100%; }
+  100% { width: 0%; }
+}
